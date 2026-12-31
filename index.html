@@ -1,0 +1,3207 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Chyler Ediger | Mathematics Curriculum & EdTech</title>
+
+  <meta
+    name="description"
+    content="Portfolio of Chyler Ediger, mathematics educator specializing in curriculum architecture, EdTech integration, instructional leadership, and data-driven student mastery."
+  >
+
+  <meta name="theme-color" content="#020617">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: "#020617",
+            slatepanel: "#0f172a",
+            cyanaccent: "#22d3ee",
+            blueaccent: "#3b82f6"
+          },
+          fontFamily: {
+            sans: [
+              "Inter",
+              "Segoe UI",
+              "Arial",
+              "sans-serif"
+            ]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: #020617;
+      color: #e2e8f0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #0891b2;
+      color: white;
+    }
+
+    .gradient-text {
+      background: linear-gradient(
+        100deg,
+        #67e8f9,
+        #60a5fa,
+        #a5b4fc
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(14px);
+    }
+
+    .panel {
+      background: linear-gradient(
+        145deg,
+        rgba(15, 23, 42, 0.96),
+        rgba(8, 18, 38, 0.96)
+      );
+
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      border-radius: 20px;
+    }
+
+    .panel-hover {
+      transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .panel-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.4);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      top: -250px;
+      right: -250px;
+
+      background: radial-gradient(
+        circle,
+        rgba(14, 165, 233, 0.13),
+        transparent 68%
+      );
+
+      pointer-events: none;
+    }
+
+    .section-label {
+      color: #22d3ee;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+
+      background: linear-gradient(
+        120deg,
+        #0891b2,
+        #2563eb
+      );
+
+      color: white;
+      font-weight: 700;
+
+      transition:
+        transform 0.2s,
+        filter 0.2s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.15);
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+
+      padding: 13px 22px;
+      border-radius: 10px;
+
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-weight: 600;
+
+      transition:
+        border-color 0.2s,
+        background 0.2s;
+    }
+
+    .secondary-btn:hover {
+      border-color: #22d3ee;
+      background: rgba(34, 211, 238, 0.07);
+    }
+
+    .metric-number {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+    }
+
+    .tab-button {
+      padding: 12px 16px;
+      border-radius: 10px;
+
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 0.875rem;
+
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab-button:hover {
+      color: white;
+      background: rgba(51, 65, 85, 0.4);
+    }
+
+    .tab-button.active {
+      color: #67e8f9;
+      background: rgba(8, 145, 178, 0.14);
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    .progress-track {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #1e293b;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+
+      background: linear-gradient(
+        90deg,
+        #0891b2,
+        #22d3ee
+      );
+
+      transition: width 0.9s cubic-bezier(
+        0.2, 0.8, 0.2, 1
+      );
+    }
+
+    .progress-fill.secondary {
+      background: linear-gradient(
+        90deg,
+        #475569,
+        #94a3b8
+      );
+    }
+
+    .competency-tag {
+      display: inline-block;
+      padding: 7px 11px;
+      margin: 4px 4px 4px 0;
+
+      border-radius: 7px;
+      background: rgba(51, 65, 85, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .timeline-card {
+      position: relative;
+      border-left: 2px solid rgba(34, 211, 238, 0.3);
+      padding-left: 24px;
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: -7px;
+
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+
+      background: #22d3ee;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.4);
+    }
+
+    .course-node {
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      background: rgba(8, 145, 178, 0.07);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .slider {
+      width: 100%;
+      accent-color: #22d3ee;
+      cursor: pointer;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 340px;
+      border-radius: 12px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-link {
+      color: #94a3b8;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: #67e8f9;
+    }
+
+    .subtle-grid {
+      background-image:
+        linear-gradient(
+          rgba(148, 163, 184, 0.035) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(148, 163, 184, 0.035) 1px,
+          transparent 1px
+        );
+
+      background-size: 40px 40px;
+    }
+
+    :focus-visible {
+      outline: 2px solid #67e8f9;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      canvas {
+        height: 260px;
+      }
+
+      .hero-glow {
+        width: 400px;
+        height: 400px;
+      }
+
+      .timeline-card {
+        padding-left: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ==================================================
+       NAVIGATION
+  ================================================== -->
+
+  <header
+    class="sticky top-0 z-50 glass border-b border-slate-800"
+  >
+    <nav
+      class="max-w-7xl mx-auto px-5 sm:px-8
+             min-h-[72px] flex items-center justify-between gap-4"
+      aria-label="Main navigation"
+    >
+
+      <a
+        href="#home"
+        class="font-extrabold text-lg tracking-tight whitespace-nowrap"
+      >
+        CHYLER<span class="text-cyan-400">.</span>EDIGER
+      </a>
+
+      <div
+        class="hidden lg:flex items-center gap-7
+               text-sm font-medium"
+      >
+        <a class="nav-link" href="#outcomes">Outcomes</a>
+        <a class="nav-link" href="#models">Interactive Models</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#resume">Resume PDF</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+
+      <button
+        id="menuButton"
+        type="button"
+        class="lg:hidden p-2 rounded-lg border border-slate-700"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+
+    </nav>
+
+    <div
+      id="mobileMenu"
+      class="hidden lg:hidden border-t border-slate-800
+             bg-slate-950 px-6 py-5"
+    >
+      <div class="flex flex-col gap-5 text-sm font-semibold">
+        <a class="nav-link" href="#outcomes">Outcomes</a>
+        <a class="nav-link" href="#models">Interactive Models</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#resume">Resume PDF</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- ==================================================
+         HERO
+    ================================================== -->
+
+    <section
+      id="home"
+      class="relative overflow-hidden subtle-grid"
+    >
+
+      <div class="hero-glow"></div>
+
+      <div
+        class="relative max-w-7xl mx-auto px-5 sm:px-8
+               pt-24 pb-24 md:pt-32 md:pb-32"
+      >
+
+        <div class="max-w-5xl">
+
+          <div
+            class="inline-flex items-center gap-3
+                   px-4 py-2 rounded-full
+                   border border-cyan-500/20
+                   bg-cyan-500/5
+                   text-cyan-300 text-xs font-bold
+                   tracking-widest uppercase mb-8"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-cyan-400"
+            ></span>
+
+            Mathematics • Curriculum • EdTech
+          </div>
+
+          <h1
+            class="text-4xl sm:text-5xl lg:text-7xl
+                   font-extrabold tracking-tight
+                   leading-[1.08] max-w-5xl"
+          >
+            Architecting Curriculum.
+            <br>
+
+            <span class="gradient-text">
+              Engineering Student Mastery.
+            </span>
+          </h1>
+
+          <p
+            class="mt-8 text-lg md:text-xl
+                   text-slate-300 leading-relaxed
+                   max-w-3xl"
+          >
+            I design, launch, and refine mathematics learning
+            experiences through rigorous curriculum architecture,
+            purposeful EdTech integration, and measurable
+            instructional improvement.
+          </p>
+
+          <p
+            class="mt-5 text-base text-slate-400
+                   leading-relaxed max-w-3xl"
+          >
+            M.S. Mathematics educator and Texas TIA Exemplary
+            designee translating classroom-tested instructional
+            strategies into scalable curriculum and learning
+            experiences.
+          </p>
+
+          <div
+            class="flex flex-wrap gap-4 mt-10"
+          >
+            <a href="#models" class="primary-btn">
+              Explore Interactive Projects
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a href="#resume" class="secondary-btn">
+              View Resume
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div
+            class="mt-12 flex flex-wrap gap-x-8 gap-y-3
+                   text-sm text-slate-400"
+          >
+            <span>📍 Frisco, TX</span>
+            <span>Mathematics 7–12 Certified</span>
+            <span>Curriculum & Instructional Leadership</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         KEY OUTCOMES
+    ================================================== -->
+
+    <section
+      id="outcomes"
+      class="py-20 border-y border-slate-800/70"
+    >
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="mb-10 reveal">
+
+          <p class="section-label mb-3">
+            Evidence of Impact
+          </p>
+
+          <h2 class="section-title">
+            Outcomes That Matter
+          </h2>
+
+          <p class="text-slate-400 mt-4 max-w-3xl">
+            Documented instructional results spanning AP
+            performance, student growth, and professional
+            evaluation.
+          </p>
+
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2
+                 lg:grid-cols-4 gap-5"
+        >
+
+          <article class="panel panel-hover p-7 reveal">
+
+            <p class="text-xs uppercase tracking-widest
+                      text-slate-400 font-bold">
+              AP Precalculus Pass Rate
+            </p>
+
+            <p class="metric-number text-cyan-300 mt-4">
+              100%
+            </p>
+
+            <p class="text-sm text-slate-300 mt-2">
+              School-wide pass rate
+            </p>
+
+            <div
+              class="mt-5 pt-4 border-t border-slate-700/60
+                     text-xs text-slate-400"
+            >
+              Global comparison:
+              <strong class="text-white">82.3%</strong>
+            </div>
+
+          </article>
+
+          <article class="panel panel-hover p-7 reveal">
+
+            <p class="text-xs uppercase tracking-widest
+                      text-slate-400 font-bold">
+              AP Precalculus Mean Score
+            </p>
+
+            <p class="metric-number text-blue-300 mt-4">
+              4.45
+              <span class="text-lg text-slate-500">/5</span>
+            </p>
+
+            <p class="text-sm text-slate-300 mt-2">
+              Average AP exam score
+            </p>
+
+            <div
+              class="mt-5 pt-4 border-t border-slate-700/60
+                     text-xs text-slate-400"
+            >
+              Global comparison:
+              <strong class="text-white">3.63</strong>
+            </div>
+
+          </article>
+
+          <article class="panel panel-hover p-7 reveal">
+
+            <p class="text-xs uppercase tracking-widest
+                      text-slate-400 font-bold">
+              Student Growth
+            </p>
+
+            <p class="metric-number text-cyan-300 mt-4">
+              67%
+            </p>
+
+            <p class="text-sm text-slate-300 mt-2">
+              Student growth metric
+            </p>
+
+            <div
+              class="mt-5 pt-4 border-t border-slate-700/60
+                     text-xs text-slate-400"
+            >
+              Texas TIA Exemplary designation
+            </div>
+
+          </article>
+
+          <article class="panel panel-hover p-7 reveal">
+
+            <p class="text-xs uppercase tracking-widest
+                      text-slate-400 font-bold">
+              Professional Evaluation
+            </p>
+
+            <p class="metric-number text-blue-300 mt-4">
+              4.8
+              <span class="text-lg text-slate-500">/5.0</span>
+            </p>
+
+            <p class="text-sm text-slate-300 mt-2">
+              Average evaluation score
+            </p>
+
+            <div
+              class="mt-5 pt-4 border-t border-slate-700/60
+                     text-xs text-slate-400"
+            >
+              TIA Exemplary recognition
+            </div>
+
+          </article>
+
+        </div>
+
+        <p class="text-xs text-slate-500 mt-6">
+          Metrics are reproduced from the supplied professional
+          resume. AP results are school-wide outcomes and are
+          not presented as individual student-level data.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         INTERACTIVE CURRICULUM LAB
+    ================================================== -->
+
+    <section id="models" class="py-24">
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="mb-14 reveal">
+
+          <p class="section-label mb-3">
+            Interactive Portfolio
+          </p>
+
+          <h2 class="section-title">
+            Curriculum & Outcome Testing Lab
+          </h2>
+
+          <p
+            class="text-slate-400 mt-5 max-w-3xl
+                   leading-relaxed"
+          >
+            Explore the thinking behind curriculum decisions,
+            instructional iteration, and interactive mathematics
+            learning. These demonstrations illustrate the
+            processes and tools described in my professional
+            experience.
+          </p>
+
+        </div>
+
+
+        <!-- ==============================================
+             CASE STUDY 1
+        ============================================== -->
+
+        <article class="panel p-6 md:p-9 mb-10 reveal">
+
+          <div
+            class="flex flex-col md:flex-row
+                   md:items-center md:justify-between
+                   gap-5 mb-8"
+          >
+
+            <div>
+
+              <p class="section-label mb-2">
+                Case Study 01
+              </p>
+
+              <h3 class="text-2xl font-bold">
+                Curriculum Iteration Simulator
+              </h3>
+
+              <p class="text-sm text-slate-400 mt-2">
+                Select a curriculum initiative to explore
+                its challenge, execution, and outcome.
+              </p>
+
+            </div>
+
+            <span
+              class="text-xs text-cyan-300
+                     border border-cyan-500/20
+                     bg-cyan-500/5
+                     px-3 py-2 rounded-lg
+                     self-start"
+            >
+              Interactive Case Studies
+            </span>
+
+          </div>
+
+
+          <!-- TABS -->
+
+          <div
+            class="flex flex-wrap gap-3 mb-9"
+            role="tablist"
+            aria-label="Curriculum case studies"
+          >
+
+            <button
+              id="tab-launch"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="casePanel"
+              tabindex="0"
+              class="tab-button active"
+              data-case="launch"
+            >
+              AP Precalculus Launch
+            </button>
+
+            <button
+              id="tab-calculus"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="casePanel"
+              tabindex="-1"
+              class="tab-button"
+              data-case="calculus"
+            >
+              AP Calculus BC Overhaul
+            </button>
+
+            <button
+              id="tab-data"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="casePanel"
+              tabindex="-1"
+              class="tab-button"
+              data-case="data"
+            >
+              Formative Data Loop
+            </button>
+
+          </div>
+
+
+          <!-- DYNAMIC CONTENT -->
+
+          <div
+            id="casePanel"
+            role="tabpanel"
+            aria-labelledby="tab-launch"
+            tabindex="0"
+            aria-live="polite"
+          >
+
+            <div
+              class="grid grid-cols-1 lg:grid-cols-2 gap-8"
+            >
+
+              <div>
+
+                <h4
+                  id="caseTitle"
+                  class="text-xl font-bold text-white mb-5"
+                ></h4>
+
+                <div class="space-y-6">
+
+                  <div>
+
+                    <p
+                      class="text-xs uppercase tracking-widest
+                             font-bold text-cyan-400 mb-2"
+                    >
+                      The Challenge
+                    </p>
+
+                    <p
+                      id="caseChallenge"
+                      class="text-slate-300 text-sm leading-7"
+                    ></p>
+
+                  </div>
+
+                  <div>
+
+                    <p
+                      class="text-xs uppercase tracking-widest
+                             font-bold text-cyan-400 mb-2"
+                    >
+                      Iterative Execution
+                    </p>
+
+                    <p
+                      id="caseExecution"
+                      class="text-slate-300 text-sm leading-7"
+                    ></p>
+
+                  </div>
+
+                  <div>
+
+                    <p
+                      class="text-xs uppercase tracking-widest
+                             font-bold text-cyan-400 mb-2"
+                    >
+                      Measured Outcome
+                    </p>
+
+                    <p
+                      id="caseOutcome"
+                      class="text-slate-300 text-sm leading-7"
+                    ></p>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- VISUAL COMPARISON -->
+
+              <div
+                class="rounded-xl bg-slate-950/70
+                       border border-slate-800 p-6"
+              >
+
+                <div class="flex items-center justify-between mb-6">
+
+                  <p class="text-sm font-bold">
+                    Outcome Visualization
+                  </p>
+
+                  <span
+                    id="chartBadge"
+                    class="text-xs text-slate-400"
+                  ></span>
+
+                </div>
+
+                <div id="comparisonChart">
+
+                  <div class="mb-6">
+
+                    <div
+                      class="flex justify-between gap-3
+                             text-xs mb-3"
+                    >
+                      <span
+                        id="primaryLabel"
+                        class="text-slate-300"
+                      ></span>
+
+                      <span
+                        id="primaryValue"
+                        class="font-bold text-cyan-300"
+                      ></span>
+                    </div>
+
+                    <div class="progress-track">
+                      <div
+                        id="primaryBar"
+                        class="progress-fill"
+                      ></div>
+                    </div>
+
+                  </div>
+
+                  <div>
+
+                    <div
+                      class="flex justify-between gap-3
+                             text-xs mb-3"
+                    >
+                      <span
+                        id="secondaryLabel"
+                        class="text-slate-300"
+                      ></span>
+
+                      <span
+                        id="secondaryValue"
+                        class="font-bold text-slate-300"
+                      ></span>
+                    </div>
+
+                    <div class="progress-track">
+                      <div
+                        id="secondaryBar"
+                        class="progress-fill secondary"
+                      ></div>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <div
+                  id="processChart"
+                  class="hidden"
+                >
+
+                  <div
+                    id="processSteps"
+                    class="space-y-4"
+                  ></div>
+
+                </div>
+
+                <p
+                  id="chartNote"
+                  class="text-xs text-slate-500 mt-7
+                         leading-relaxed"
+                ></p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- ==============================================
+             CASE STUDY 2
+        ============================================== -->
+
+        <article class="panel p-6 md:p-9 mb-10 reveal">
+
+          <div class="mb-8">
+
+            <p class="section-label mb-2">
+              Case Study 02
+            </p>
+
+            <h3 class="text-2xl font-bold">
+              Interactive Mathematics Visualizer
+            </h3>
+
+            <p
+              class="text-slate-400 mt-3 max-w-3xl
+                     text-sm leading-7"
+            >
+              A lightweight HTML5 Canvas demonstration inspired
+              by the exploratory learning approach used in
+              Desmos Activity Builder. Adjust parameters to
+              observe how amplitude and frequency affect a
+              sinusoidal function and its rate of change.
+            </p>
+
+            <p class="text-xs text-slate-500 mt-3">
+              Original portfolio demonstration. Not affiliated
+              with or built using Desmos.
+            </p>
+
+          </div>
+
+
+          <div
+            class="grid grid-cols-1 lg:grid-cols-3 gap-7"
+          >
+
+            <!-- CONTROLS -->
+
+            <div
+              class="rounded-xl bg-slate-950/60
+                     border border-slate-800 p-6"
+            >
+
+              <h4 class="font-bold mb-7">
+                Model Parameters
+              </h4>
+
+              <div class="mb-8">
+
+                <div
+                  class="flex justify-between
+                         text-sm mb-3 gap-3"
+                >
+                  <label for="amplitude">
+                    Amplitude
+                  </label>
+
+                  <span
+                    id="amplitudeValue"
+                    class="text-cyan-300 font-bold"
+                  >
+                    1.5
+                  </span>
+                </div>
+
+                <input
+                  id="amplitude"
+                  class="slider"
+                  type="range"
+                  min="0.2"
+                  max="3"
+                  step="0.1"
+                  value="1.5"
+                >
+
+                <div
+                  class="flex justify-between text-xs
+                         text-slate-500 mt-2"
+                >
+                  <span>0.2</span>
+                  <span>3.0</span>
+                </div>
+
+              </div>
+
+
+              <div class="mb-8">
+
+                <div
+                  class="flex justify-between
+                         text-sm mb-3 gap-3"
+                >
+                  <label for="frequency">
+                    Frequency Multiplier
+                  </label>
+
+                  <span
+                    id="frequencyValue"
+                    class="text-cyan-300 font-bold"
+                  >
+                    1.0
+                  </span>
+                </div>
+
+                <input
+                  id="frequency"
+                  class="slider"
+                  type="range"
+                  min="0.5"
+                  max="4"
+                  step="0.1"
+                  value="1"
+                >
+
+                <div
+                  class="flex justify-between text-xs
+                         text-slate-500 mt-2"
+                >
+                  <span>0.5</span>
+                  <span>4.0</span>
+                </div>
+
+              </div>
+
+
+              <div
+                class="flex items-center gap-3 mb-7"
+              >
+                <input
+                  id="showDerivative"
+                  type="checkbox"
+                  checked
+                  class="w-4 h-4 accent-cyan-400"
+                >
+
+                <label
+                  for="showDerivative"
+                  class="text-sm text-slate-300"
+                >
+                  Show rate-of-change curve
+                </label>
+              </div>
+
+
+              <button
+                id="resetGraph"
+                type="button"
+                class="secondary-btn w-full text-sm"
+              >
+                Reset Parameters
+              </button>
+
+            </div>
+
+
+            <!-- CANVAS -->
+
+            <div
+              class="lg:col-span-2
+                     rounded-xl bg-slate-950/60
+                     border border-slate-800 p-5"
+            >
+
+              <div
+                class="flex flex-wrap justify-between
+                       items-center gap-3 mb-5"
+              >
+
+                <p class="text-sm font-bold">
+                  Live Function Explorer
+                </p>
+
+                <div
+                  class="flex flex-wrap gap-4 text-xs"
+                >
+
+                  <span class="text-cyan-300">
+                    ● Function
+                  </span>
+
+                  <span class="text-blue-300">
+                    ● Derivative
+                  </span>
+
+                </div>
+
+              </div>
+
+              <canvas
+                id="waveCanvas"
+                aria-label="Interactive plot of a sine function and its derivative"
+                role="img"
+              >
+                Your browser does not support HTML5 Canvas.
+              </canvas>
+
+              <div
+                class="mt-6 p-4 rounded-lg
+                       border border-slate-800
+                       bg-slate-900/80"
+              >
+
+                <p
+                  class="text-xs uppercase tracking-widest
+                         text-slate-500 mb-3"
+                >
+                  Live Equations
+                </p>
+
+                <p
+                  id="functionEquation"
+                  class="text-cyan-300 font-mono
+                         text-sm sm:text-base break-words"
+                ></p>
+
+                <p
+                  id="derivativeEquation"
+                  class="text-blue-300 font-mono
+                         text-sm sm:text-base mt-2 break-words"
+                ></p>
+
+              </div>
+
+              <p
+                id="graphInsight"
+                class="text-sm text-slate-400 mt-5
+                       leading-relaxed"
+                ></p>
+
+            </div>
+
+          </div>
+
+          <div
+            class="mt-7 p-5 rounded-xl
+                   border border-cyan-500/15
+                   bg-cyan-500/5"
+          >
+
+            <p
+              class="text-sm font-bold text-cyan-300 mb-2"
+            >
+              Instructional Design Application
+            </p>
+
+            <p
+              class="text-sm text-slate-300 leading-7"
+            >
+              Interactive parameter exploration makes
+              mathematical relationships visible. Students
+              can formulate predictions, manipulate variables,
+              compare representations, and connect a function
+              to its derivative before formalizing the
+              underlying rules.
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- ==============================================
+             CASE STUDY 3
+        ============================================== -->
+
+        <article class="panel p-6 md:p-9 reveal">
+
+          <div class="mb-9">
+
+            <p class="section-label mb-2">
+              Case Study 03
+            </p>
+
+            <h3 class="text-2xl font-bold">
+              Cross-Course Scope & Sequence Alignment
+            </h3>
+
+            <p
+              class="text-sm text-slate-400 mt-3
+                     max-w-3xl leading-7"
+            >
+              A structured example of how vertical curriculum
+              alignment connects prerequisite knowledge,
+              advanced concepts, and AP readiness across
+              mathematics courses.
+            </p>
+
+          </div>
+
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-5"
+          >
+
+            <div class="course-node">
+
+              <div
+                class="text-xs text-cyan-400
+                       uppercase tracking-widest
+                       font-bold mb-4"
+              >
+                Foundation
+              </div>
+
+              <h4 class="text-xl font-bold mb-4">
+                Algebra 1
+              </h4>
+
+              <ul
+                class="text-sm text-slate-300
+                       space-y-3 leading-6"
+              >
+                <li>• Function notation and representations</li>
+                <li>• Linear relationships and rates of change</li>
+                <li>• Equations, inequalities, and modeling</li>
+                <li>• Foundational quadratic concepts</li>
+              </ul>
+
+            </div>
+
+
+            <div class="course-node">
+
+              <div
+                class="text-xs text-cyan-400
+                       uppercase tracking-widest
+                       font-bold mb-4"
+              >
+                Extension
+              </div>
+
+              <h4 class="text-xl font-bold mb-4">
+                Algebra 2 Advanced
+              </h4>
+
+              <ul
+                class="text-sm text-slate-300
+                       space-y-3 leading-6"
+              >
+                <li>• Polynomial and rational functions</li>
+                <li>• Exponential and logarithmic models</li>
+                <li>• Transformations and inverse functions</li>
+                <li>• Advanced function analysis</li>
+              </ul>
+
+            </div>
+
+
+            <div class="course-node">
+
+              <div
+                class="text-xs text-cyan-400
+                       uppercase tracking-widest
+                       font-bold mb-4"
+              >
+                AP Readiness
+              </div>
+
+              <h4 class="text-xl font-bold mb-4">
+                Precalculus
+              </h4>
+
+              <ul
+                class="text-sm text-slate-300
+                       space-y-3 leading-6"
+              >
+                <li>• Polynomial and rational behavior</li>
+                <li>• Exponential and logarithmic analysis</li>
+                <li>• Trigonometric and polar functions</li>
+                <li>• Modeling and multiple representations</li>
+              </ul>
+
+            </div>
+
+          </div>
+
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-3
+                   gap-4 mt-6 text-center"
+          >
+
+            <div
+              class="rounded-lg bg-slate-950/60
+                     border border-slate-800 p-4"
+            >
+              <p class="text-xs text-slate-500 mb-2">
+                ALIGNMENT STEP 01
+              </p>
+
+              <p class="text-sm font-semibold">
+                Identify Prerequisite Gaps
+              </p>
+            </div>
+
+            <div
+              class="rounded-lg bg-slate-950/60
+                     border border-slate-800 p-4"
+            >
+              <p class="text-xs text-slate-500 mb-2">
+                ALIGNMENT STEP 02
+              </p>
+
+              <p class="text-sm font-semibold">
+                Prioritize High-Leverage Standards
+              </p>
+            </div>
+
+            <div
+              class="rounded-lg bg-slate-950/60
+                     border border-slate-800 p-4"
+            >
+              <p class="text-xs text-slate-500 mb-2">
+                ALIGNMENT STEP 03
+              </p>
+
+              <p class="text-sm font-semibold">
+                Adjust Pacing & Assess Readiness
+              </p>
+            </div>
+
+          </div>
+
+
+          <div
+            class="mt-7 border-l-2 border-cyan-400
+                   pl-5"
+          >
+
+            <p
+              class="text-sm text-slate-300
+                     leading-7"
+            >
+              <strong class="text-white">
+                Leadership connection:
+              </strong>
+
+              At Lebanon Trail High School, I guided
+              peer teachers in prioritizing high-leverage
+              standards across Algebra 1, Algebra 2 Advanced,
+              and Precalculus, using historical performance
+              data to inform instructional timing trade-offs.
+            </p>
+
+            <p class="text-xs text-slate-500 mt-3">
+              The course-topic map above is an illustrative
+              alignment framework, not an official district
+              pacing guide.
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         COMPETENCIES
+    ================================================== -->
+
+    <section
+      id="competencies"
+      class="py-24 bg-slate-900/30
+             border-y border-slate-800/70"
+    >
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="mb-12 reveal">
+
+          <p class="section-label mb-3">
+            Professional Toolkit
+          </p>
+
+          <h2 class="section-title">
+            Core Competencies
+          </h2>
+
+          <p class="text-slate-400 mt-4 max-w-3xl">
+            A blend of mathematical expertise, learning
+            experience design, assessment strategy, and
+            educator leadership.
+          </p>
+
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-6"
+        >
+
+          <div class="panel panel-hover p-7 reveal">
+
+            <div class="text-2xl mb-5" aria-hidden="true">
+              ◈
+            </div>
+
+            <h3 class="text-xl font-bold mb-5">
+              Curriculum & Product
+            </h3>
+
+            <div>
+              <span class="competency-tag">New Course Design & Launch</span>
+              <span class="competency-tag">Curriculum Redesign</span>
+              <span class="competency-tag">Iterative Improvement</span>
+              <span class="competency-tag">Scope & Sequence Roadmapping</span>
+              <span class="competency-tag">Prioritization & Trade-Offs</span>
+              <span class="competency-tag">AP Standards Alignment</span>
+              <span class="competency-tag">TEKS Alignment</span>
+            </div>
+
+          </div>
+
+
+          <div class="panel panel-hover p-7 reveal">
+
+            <div class="text-2xl mb-5" aria-hidden="true">
+              ◉
+            </div>
+
+            <h3 class="text-xl font-bold mb-5">
+              Data & Assessment
+            </h3>
+
+            <div>
+              <span class="competency-tag">Item Analysis</span>
+              <span class="competency-tag">Formative Assessment</span>
+              <span class="competency-tag">Summative Metrics</span>
+              <span class="competency-tag">Learner Diagnostics</span>
+              <span class="competency-tag">Exit Tickets</span>
+              <span class="competency-tag">Data-Driven Lesson Iteration</span>
+              <span class="competency-tag">Student Growth Analysis</span>
+            </div>
+
+          </div>
+
+
+          <div class="panel panel-hover p-7 reveal">
+
+            <div class="text-2xl mb-5" aria-hidden="true">
+              ⌘
+            </div>
+
+            <h3 class="text-xl font-bold mb-5">
+              EdTech Ecosystem
+            </h3>
+
+            <div>
+              <span class="competency-tag">Desmos Graphing Calculator</span>
+              <span class="competency-tag">Desmos Activity Builder</span>
+              <span class="competency-tag">Card Sorts</span>
+              <span class="competency-tag">Polygraph</span>
+              <span class="competency-tag">Amplify Lessons</span>
+              <span class="competency-tag">Canvas LMS</span>
+              <span class="competency-tag">AP Classroom</span>
+              <span class="competency-tag">DeltaMath</span>
+              <span class="competency-tag">Plickers</span>
+            </div>
+
+          </div>
+
+
+          <div class="panel panel-hover p-7 reveal">
+
+            <div class="text-2xl mb-5" aria-hidden="true">
+              ✦
+            </div>
+
+            <h3 class="text-xl font-bold mb-5">
+              Leadership & Honors
+            </h3>
+
+            <div>
+              <span class="competency-tag">Cross-Functional PLC Leadership</span>
+              <span class="competency-tag">PD Facilitation</span>
+              <span class="competency-tag">Teacher Leadership Institute</span>
+              <span class="competency-tag">TIA Exemplary Designation</span>
+              <span class="competency-tag">Instructional Collaboration</span>
+              <span class="competency-tag">School Improvement</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         EXPERIENCE
+    ================================================== -->
+
+    <section id="experience" class="py-24">
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="mb-14 reveal">
+
+          <p class="section-label mb-3">
+            Professional Journey
+          </p>
+
+          <h2 class="section-title">
+            Experience & Leadership
+          </h2>
+
+          <p class="text-slate-400 mt-4">
+            AP Mathematics Teacher
+            <span class="text-slate-600 mx-2">|</span>
+            Frisco ISD
+            <span class="text-slate-600 mx-2">|</span>
+            August 2022 – Present
+          </p>
+
+        </div>
+
+
+        <div class="space-y-10 max-w-5xl">
+
+          <!-- LONE STAR -->
+
+          <article class="timeline-card reveal">
+
+            <div class="panel p-7 md:p-9">
+
+              <div
+                class="flex flex-col sm:flex-row
+                       sm:justify-between gap-3 mb-6"
+              >
+
+                <div>
+
+                  <h3 class="text-xl font-bold">
+                    Lone Star High School
+                  </h3>
+
+                  <p class="text-cyan-300 text-sm mt-2">
+                    AP Mathematics Teacher
+                  </p>
+
+                </div>
+
+                <span
+                  class="text-xs text-slate-400
+                         border border-slate-700
+                         rounded-lg px-3 py-2
+                         self-start"
+                >
+                  2025 – Present
+                </span>
+
+              </div>
+
+
+              <ul
+                class="space-y-5 text-sm
+                       text-slate-300 leading-7"
+              >
+
+                <li>
+                  <strong class="text-white">
+                    AP Precalculus Outcomes:
+                  </strong>
+
+                  Continued teaching and refining AP
+                  Precalculus, achieving a 100% school-wide
+                  pass rate compared with 82.3% globally,
+                  and a 4.45 mean score compared with
+                  3.63 globally.
+                </li>
+
+                <li>
+                  <strong class="text-white">
+                    AP Calculus BC Curriculum Redesign:
+                  </strong>
+
+                  Overhauling and adjusting existing curriculum
+                  frameworks, pacing, and instructional materials
+                  to strengthen rigor and AP exam readiness.
+                </li>
+
+                <li>
+                  <strong class="text-white">
+                    Interactive Instruction:
+                  </strong>
+
+                  Integrating daily Desmos visualizations
+                  and custom interactive activities to make
+                  abstract concepts accessible and monitor
+                  student progress.
+                </li>
+
+              </ul>
+
+            </div>
+
+          </article>
+
+
+          <!-- LEBANON TRAIL -->
+
+          <article class="timeline-card reveal">
+
+            <div class="panel p-7 md:p-9">
+
+              <div
+                class="flex flex-col sm:flex-row
+                       sm:justify-between gap-3 mb-6"
+              >
+
+                <div>
+
+                  <h3 class="text-xl font-bold">
+                    Lebanon Trail High School
+                  </h3>
+
+                  <p class="text-cyan-300 text-sm mt-2">
+                    AP Mathematics Teacher
+                  </p>
+
+                </div>
+
+                <span
+                  class="text-xs text-slate-400
+                         border border-slate-700
+                         rounded-lg px-3 py-2
+                         self-start"
+                >
+                  2022 – 2025
+                </span>
+
+              </div>
+
+
+              <ul
+                class="space-y-5 text-sm
+                       text-slate-300 leading-7"
+              >
+
+                <li>
+                  <strong class="text-white">
+                    Inaugural AP Precalculus Launch:
+                  </strong>
+
+                  Served on the founding curriculum team
+                  during the course's first year in the
+                  district, re-sequencing College Board
+                  units around prerequisite gaps and
+                  teaching the inaugural cohort.
+                </li>
+
+                <li>
+                  <strong class="text-white">
+                    PLC Leadership:
+                  </strong>
+
+                  Guided teachers in prioritizing high-leverage
+                  standards across Algebra 1, Algebra 2
+                  Advanced, and Precalculus using historical
+                  performance data.
+                </li>
+
+                <li>
+                  <strong class="text-white">
+                    Professional Development:
+                  </strong>
+
+                  Co-led campus professional development
+                  sessions and contributed to the Teacher
+                  Leadership Institute, evaluating school-wide
+                  systems and recommending process improvements.
+                </li>
+
+                <li>
+                  <strong class="text-white">
+                    Formative Data Loops:
+                  </strong>
+
+                  Used exit tickets, Plickers checks, and
+                  summative item analysis to identify
+                  conceptual bottlenecks and guide
+                  instructional adjustments.
+                </li>
+
+              </ul>
+
+            </div>
+
+          </article>
+
+        </div>
+
+
+        <!-- EDUCATION -->
+
+        <div class="mt-20 reveal">
+
+          <p class="section-label mb-3">
+            Academic Foundation
+          </p>
+
+          <h3 class="text-2xl font-bold mb-8">
+            Education & Certification
+          </h3>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-5"
+          >
+
+            <div class="panel p-7">
+
+              <p
+                class="text-xs text-cyan-400
+                       font-bold tracking-widest mb-4"
+              >
+                DECEMBER 2024
+              </p>
+
+              <h4 class="font-bold text-lg">
+                Master of Science
+              </h4>
+
+              <p class="text-slate-300 mt-1">
+                Mathematics
+              </p>
+
+              <p class="text-sm text-slate-400 mt-5">
+                Central Methodist University
+              </p>
+
+              <p class="text-xs text-slate-500 mt-1">
+                Fayette, Missouri
+              </p>
+
+            </div>
+
+
+            <div class="panel p-7">
+
+              <p
+                class="text-xs text-cyan-400
+                       font-bold tracking-widest mb-4"
+              >
+                MAY 2022
+              </p>
+
+              <h4 class="font-bold text-lg">
+                Bachelor of Science
+              </h4>
+
+              <p class="text-slate-300 mt-1">
+                Mathematics
+              </p>
+
+              <p class="text-sm text-slate-400 mt-5">
+                Central Methodist University
+              </p>
+
+              <p class="text-xs text-slate-500 mt-1">
+                Fayette, Missouri
+              </p>
+
+            </div>
+
+
+            <div class="panel p-7">
+
+              <p
+                class="text-xs text-cyan-400
+                       font-bold tracking-widest mb-4"
+              >
+                PROFESSIONAL CERTIFICATION
+              </p>
+
+              <h4 class="font-bold text-lg">
+                Texas Educator Certificate
+              </h4>
+
+              <p class="text-slate-300 mt-2">
+                Mathematics
+              </p>
+
+              <p class="text-sm text-slate-400 mt-5">
+                Grades 7–12
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- AWARDS -->
+
+        <div class="mt-20 reveal">
+
+          <p class="section-label mb-3">
+            Recognition
+          </p>
+
+          <h3 class="text-2xl font-bold mb-8">
+            Honors & Awards
+          </h3>
+
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-5"
+          >
+
+            <div class="panel p-7">
+
+              <p class="text-cyan-400 text-xs font-bold mb-3">
+                TEXAS EDUCATOR RECOGNITION
+              </p>
+
+              <h4 class="font-bold text-lg">
+                TIA Exemplary Designation
+              </h4>
+
+              <p
+                class="text-slate-400 text-sm mt-3
+                       leading-6"
+              >
+                Texas Teacher Incentive Allotment
+              </p>
+
+              <div
+                class="flex flex-wrap gap-3 mt-5"
+              >
+
+                <span class="competency-tag">
+                  4.8/5.0 Average
+                </span>
+
+                <span class="competency-tag">
+                  67% Student Growth
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="panel p-7">
+
+              <p class="text-cyan-400 text-xs font-bold mb-3">
+                2026
+              </p>
+
+              <h4 class="font-bold text-lg">
+                Assistant Coach of the Year
+              </h4>
+
+              <p
+                class="text-slate-400 text-sm mt-3
+                       leading-6"
+              >
+                Girls' 5A Region 2
+                <br>
+                Texas Association of Soccer Coaches
+                (TASCO)
+              </p>
+
+            </div>
+
+
+            <div class="panel p-7 lg:col-span-2">
+
+              <p class="text-cyan-400 text-xs font-bold mb-3">
+                MAY 2022
+              </p>
+
+              <h4 class="font-bold text-lg">
+                Undergraduate Honors
+              </h4>
+
+              <p class="text-slate-400 text-sm mt-2 mb-5">
+                Central Methodist University
+              </p>
+
+              <div>
+                <span class="competency-tag">Magna Cum Laude</span>
+                <span class="competency-tag">Dean's List</span>
+                <span class="competency-tag">Scholar Athlete</span>
+                <span class="competency-tag">Kappa Delta Pi</span>
+                <span class="competency-tag">Kappa Mu Epsilon</span>
+              </div>
+
+              <p class="text-xs text-slate-500 mt-5">
+                Kappa Delta Pi: National Education Honor Society.
+                Kappa Mu Epsilon: National Mathematics Honor Society.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         RESUME PDF
+    ================================================== -->
+
+    <section
+      id="resume"
+      class="py-24 bg-slate-900/30
+             border-y border-slate-800/70"
+    >
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div
+          class="flex flex-col md:flex-row
+                 md:justify-between md:items-end
+                 gap-6 mb-10 reveal"
+        >
+
+          <div>
+
+            <p class="section-label mb-3">
+              Professional Credentials
+            </p>
+
+            <h2 class="section-title">
+              Resume PDF
+            </h2>
+
+            <p
+              class="text-slate-400 mt-4 max-w-2xl
+                     leading-relaxed"
+            >
+              Review my complete professional resume,
+              including experience, curriculum initiatives,
+              education, certification, and honors.
+            </p>
+
+          </div>
+
+          <a
+            href="resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="primary-btn self-start"
+          >
+            Open PDF in New Tab
+            <span aria-hidden="true">↗</span>
+          </a>
+
+        </div>
+
+
+        <div
+          class="panel overflow-hidden reveal"
+        >
+
+          <div
+            class="flex flex-wrap items-center
+                   justify-between gap-3
+                   px-6 py-4 border-b border-slate-800"
+          >
+
+            <div
+              class="flex items-center gap-3"
+            >
+
+              <span
+                class="w-3 h-3 rounded-full bg-cyan-400"
+              ></span>
+
+              <span class="text-sm font-semibold">
+                Chyler Ediger | Professional Resume
+              </span>
+
+            </div>
+
+            <span class="text-xs text-slate-500">
+              Embedded PDF Viewer
+            </span>
+
+          </div>
+
+
+          <iframe
+            src="resume.pdf#view=FitH"
+            title="Chyler Ediger professional resume PDF"
+            width="100%"
+            height="680"
+            loading="lazy"
+            style="
+              display: block;
+              width: 100%;
+              height: 680px;
+              border: 0;
+              background: #e2e8f0;
+            "
+          >
+            <p>
+              Your browser cannot display embedded PDFs.
+              <a href="resume.pdf">
+                Open the resume PDF
+              </a>.
+            </p>
+          </iframe>
+
+        </div>
+
+
+        <p
+          class="text-xs text-slate-500 mt-5
+                 leading-relaxed"
+        >
+          The viewer requires a file named
+          <code class="text-cyan-300">resume.pdf</code>
+          in the same directory as this website.
+          PDF zoom and toolbar availability depend on
+          the visitor's browser.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==================================================
+       RECRUITER CONTACT FOOTER
+  ================================================== -->
+
+  <footer
+    id="contact"
+    class="relative overflow-hidden py-24"
+  >
+
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="
+        background:
+          radial-gradient(
+            ellipse at bottom,
+            rgba(8,145,178,0.09),
+            transparent 65%
+          );
+      "
+    ></div>
+
+    <div
+      class="relative max-w-5xl mx-auto
+             px-5 sm:px-8 text-center"
+    >
+
+      <p class="section-label mb-5">
+        Connect / Opportunities
+      </p>
+
+      <h2
+        class="text-3xl md:text-5xl
+               font-extrabold tracking-tight"
+      >
+        Let's Build Better
+        <span class="gradient-text">
+          Learning Experiences.
+        </span>
+      </h2>
+
+      <p
+        class="text-slate-300 mt-7
+               max-w-3xl mx-auto
+               text-base md:text-lg leading-8"
+      >
+        I'm interested in opportunities where curriculum
+        architecture, educational technology, assessment
+        strategy, and instructional leadership intersect.
+        I welcome conversations about EdTech, curriculum
+        design, mathematics education, and learning
+        experience improvement.
+      </p>
+
+      <p
+        class="text-sm text-slate-400 mt-6"
+      >
+        Based in Frisco, Texas
+      </p>
+
+
+      <div class="mt-10">
+
+        <a
+          href="mailto:Chylerediger@gmail.com?subject=Professional%20Opportunity"
+          class="primary-btn text-base"
+          aria-label="Email Chyler Ediger about a professional opportunity"
+        >
+          ✉
+          Connect via Email
+        </a>
+
+        <p
+          class="mt-5 text-sm text-slate-400
+                 break-all"
+        >
+          <a
+            href="mailto:Chylerediger@gmail.com"
+            class="hover:text-cyan-300 transition"
+          >
+            Chylerediger@gmail.com
+          </a>
+        </p>
+
+      </div>
+
+
+      <div
+        class="border-t border-slate-800 mt-20 pt-8
+               flex flex-col md:flex-row
+               items-center justify-between gap-5"
+      >
+
+        <p class="text-xs text-slate-500">
+          © <span id="currentYear"></span>
+          Chyler Ediger. All rights reserved.
+        </p>
+
+        <p class="text-xs text-slate-500">
+          Mathematics • Curriculum • EdTech • Leadership
+        </p>
+
+        <a
+          href="#home"
+          class="text-xs text-cyan-400
+                 hover:text-cyan-300 font-semibold"
+        >
+          Back to Top ↑
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ==================================================
+       VANILLA JAVASCRIPT
+  ================================================== -->
+
+  <script>
+    "use strict";
+
+    /* ================================================
+       MOBILE NAVIGATION
+    ================================================ */
+
+    const menuButton = document.getElementById("menuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuButton.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        String(!isHidden)
+      );
+    });
+
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+      });
+    });
+
+
+    /* ================================================
+       CURRENT YEAR
+    ================================================ */
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+
+    /* ================================================
+       SCROLL REVEAL
+    ================================================ */
+
+    const revealElements =
+      document.querySelectorAll(".reveal");
+
+    if (
+      "IntersectionObserver" in window &&
+      !window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
+      const revealObserver = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.08
+        }
+      );
+
+      revealElements.forEach(element => {
+        revealObserver.observe(element);
+      });
+
+    } else {
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+    }
+
+
+    /* ================================================
+       CASE STUDY DATA
+
+       Important:
+       Only the AP Precalculus case includes a numerical
+       performance comparison because the supplied resume
+       provides documented comparison figures.
+
+       Other cases use process diagrams rather than
+       fabricated outcome percentages.
+    ================================================ */
+
+    const caseStudies = {
+
+      launch: {
+        title: "AP Precalculus: From Launch to Iteration",
+
+        challenge:
+          "Introduce a new AP Precalculus curriculum during " +
+          "its inaugural district year while addressing " +
+          "prerequisite knowledge gaps and maintaining " +
+          "College Board alignment.",
+
+        execution:
+          "Collaborated with the founding curriculum team " +
+          "at Lebanon Trail High School, re-sequenced " +
+          "College Board units around prerequisite gaps, " +
+          "and taught the inaugural cohort. Continued " +
+          "teaching and refining the course at Lone Star " +
+          "High School.",
+
+        outcome:
+          "At Lone Star High School, AP Precalculus " +
+          "achieved a 100% school-wide pass rate " +
+          "compared with 82.3% globally, alongside " +
+          "a 4.45 mean score compared with " +
+          "3.63 globally.",
+
+        chartType: "comparison",
+
+        badge: "AP Exam Performance",
+
+        primaryLabel: "School-Wide Pass Rate",
+        primaryValue: 100,
+
+        secondaryLabel: "Global Pass Rate",
+        secondaryValue: 82.3,
+
+        maxValue: 100,
+        suffix: "%",
+
+        note:
+          "Pass-rate comparison from the supplied resume. " +
+          "School-wide and global results are displayed " +
+          "on the same 0–100% scale. " +
+          "Mean scores: 4.45 school-wide versus 3.63 global."
+      },
+
+      calculus: {
+        title: "AP Calculus BC: Curriculum Overhaul",
+
+        challenge:
+          "Refine an existing AP Calculus BC curriculum " +
+          "to elevate mathematical rigor and improve " +
+          "alignment with AP exam readiness expectations.",
+
+        execution:
+          "Overhauling and adjusting instructional " +
+          "frameworks, pacing decisions, and course " +
+          "materials while integrating visualizations " +
+          "and interactive learning activities.",
+
+        outcome:
+          "The curriculum redesign is an ongoing " +
+          "initiative. The supplied resume does not " +
+          "report a quantified AP Calculus BC outcome, " +
+          "so this visualization illustrates the " +
+          "documented redesign process rather than " +
+          "claiming an unverified performance gain.",
+
+        chartType: "process",
+
+        badge: "Curriculum Workflow",
+
+        steps: [
+          "Review Existing Frameworks",
+          "Adjust Pacing & Materials",
+          "Strengthen Rigor & AP Readiness"
+        ],
+
+        note:
+          "Process illustration based on the described " +
+          "AP Calculus BC curriculum overhaul. " +
+          "No numerical outcome is implied."
+      },
+
+      data: {
+        title: "Formative Data Loop: Diagnose & Iterate",
+
+        challenge:
+          "Identify conceptual bottlenecks early enough " +
+          "to make meaningful instructional adjustments " +
+          "rather than waiting for summative assessment " +
+          "results alone.",
+
+        execution:
+          "Used exit tickets, Plickers formative checks, " +
+          "and summative item analysis to identify " +
+          "misconceptions and guide lesson-level " +
+          "instructional decisions.",
+
+        outcome:
+          "Established a classroom feedback process " +
+          "connecting assessment evidence to instructional " +
+          "adjustments. The supplied resume does not " +
+          "provide a separate quantified impact " +
+          "for this specific process.",
+
+        chartType: "process",
+
+        badge: "Assessment Workflow",
+
+        steps: [
+          "Collect Assessment Evidence",
+          "Identify Conceptual Bottlenecks",
+          "Adjust Instruction & Reassess"
+        ],
+
+        note:
+          "Illustrative formative-assessment cycle " +
+          "based on documented instructional practices. " +
+          "This is a process model, not a numerical " +
+          "student-growth comparison."
+      }
+
+    };
+
+
+    /* ================================================
+       CASE STUDY ELEMENTS
+    ================================================ */
+
+    const tabs =
+      Array.from(document.querySelectorAll(".tab-button"));
+
+    const casePanel =
+      document.getElementById("casePanel");
+
+    const caseTitle =
+      document.getElementById("caseTitle");
+
+    const caseChallenge =
+      document.getElementById("caseChallenge");
+
+    const caseExecution =
+      document.getElementById("caseExecution");
+
+    const caseOutcome =
+      document.getElementById("caseOutcome");
+
+    const chartBadge =
+      document.getElementById("chartBadge");
+
+    const comparisonChart =
+      document.getElementById("comparisonChart");
+
+    const processChart =
+      document.getElementById("processChart");
+
+    const processSteps =
+      document.getElementById("processSteps");
+
+    const primaryLabel =
+      document.getElementById("primaryLabel");
+
+    const primaryValue =
+      document.getElementById("primaryValue");
+
+    const primaryBar =
+      document.getElementById("primaryBar");
+
+    const secondaryLabel =
+      document.getElementById("secondaryLabel");
+
+    const secondaryValue =
+      document.getElementById("secondaryValue");
+
+    const secondaryBar =
+      document.getElementById("secondaryBar");
+
+    const chartNote =
+      document.getElementById("chartNote");
+
+
+    /* ================================================
+       CASE STUDY RENDERER
+    ================================================ */
+
+    function renderCase(caseKey) {
+
+      const study = caseStudies[caseKey];
+
+      if (!study) {
+        return;
+      }
+
+      tabs.forEach(tab => {
+
+        const active =
+          tab.dataset.case === caseKey;
+
+        tab.classList.toggle("active", active);
+
+        tab.setAttribute(
+          "aria-selected",
+          String(active)
+        );
+
+        tab.tabIndex = active ? 0 : -1;
+
+        if (active) {
+          casePanel.setAttribute(
+            "aria-labelledby",
+            tab.id
+          );
+        }
+
+      });
+
+
+      caseTitle.textContent = study.title;
+      caseChallenge.textContent = study.challenge;
+      caseExecution.textContent = study.execution;
+      caseOutcome.textContent = study.outcome;
+
+      chartBadge.textContent = study.badge;
+      chartNote.textContent = study.note;
+
+
+      if (study.chartType === "comparison") {
+
+        comparisonChart.classList.remove("hidden");
+        processChart.classList.add("hidden");
+
+        primaryLabel.textContent =
+          study.primaryLabel;
+
+        secondaryLabel.textContent =
+          study.secondaryLabel;
+
+        primaryValue.textContent =
+          study.primaryValue + study.suffix;
+
+        secondaryValue.textContent =
+          study.secondaryValue + study.suffix;
+
+
+        const primaryWidth =
+          Math.min(
+            100,
+            Math.max(
+              0,
+              study.primaryValue /
+              study.maxValue * 100
+            )
+          );
+
+        const secondaryWidth =
+          Math.min(
+            100,
+            Math.max(
+              0,
+              study.secondaryValue /
+              study.maxValue * 100
+            )
+          );
+
+
+        primaryBar.style.width = "0%";
+        secondaryBar.style.width = "0%";
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            primaryBar.style.width =
+              primaryWidth + "%";
+
+            secondaryBar.style.width =
+              secondaryWidth + "%";
+          });
+        });
+
+      } else {
+
+        comparisonChart.classList.add("hidden");
+        processChart.classList.remove("hidden");
+
+        processSteps.replaceChildren();
+
+        study.steps.forEach((step, index) => {
+
+          const row = document.createElement("div");
+
+          row.className =
+            "flex items-center gap-4 " +
+            "rounded-lg border border-slate-800 " +
+            "bg-slate-900/70 p-4";
+
+          const number = document.createElement("span");
+
+          number.className =
+            "flex-shrink-0 w-9 h-9 rounded-lg " +
+            "bg-cyan-500/10 border border-cyan-500/20 " +
+            "text-cyan-300 text-xs font-bold " +
+            "flex items-center justify-center";
+
+          number.textContent =
+            String(index + 1).padStart(2, "0");
+
+          const label = document.createElement("span");
+
+          label.className =
+            "text-sm text-slate-300 font-medium";
+
+          label.textContent = step;
+
+          row.append(number, label);
+          processSteps.appendChild(row);
+
+        });
+
+      }
+
+    }
+
+
+    /* ================================================
+       TAB INTERACTION
+    ================================================ */
+
+    tabs.forEach((tab, index) => {
+
+      tab.addEventListener("click", () => {
+        renderCase(tab.dataset.case);
+      });
+
+      tab.addEventListener("keydown", event => {
+
+        let nextIndex = index;
+
+        if (event.key === "ArrowRight") {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft") {
+          nextIndex =
+            (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = tabs.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+
+        tabs[nextIndex].focus();
+
+        renderCase(
+          tabs[nextIndex].dataset.case
+        );
+
+      });
+
+    });
+
+    renderCase("launch");
+
+
+    /* ================================================
+       INTERACTIVE SINE / DERIVATIVE VISUALIZER
+
+       Function:
+         f(x) = A sin(Bx)
+
+       Derivative:
+         f'(x) = AB cos(Bx)
+
+       A controls amplitude.
+       B controls angular frequency.
+
+       Domain displayed:
+         -2π <= x <= 2π
+    ================================================ */
+
+    const canvas =
+      document.getElementById("waveCanvas");
+
+    const ctx =
+      canvas.getContext("2d");
+
+    const amplitudeSlider =
+      document.getElementById("amplitude");
+
+    const frequencySlider =
+      document.getElementById("frequency");
+
+    const derivativeCheckbox =
+      document.getElementById("showDerivative");
+
+    const amplitudeValue =
+      document.getElementById("amplitudeValue");
+
+    const frequencyValue =
+      document.getElementById("frequencyValue");
+
+    const functionEquation =
+      document.getElementById("functionEquation");
+
+    const derivativeEquation =
+      document.getElementById("derivativeEquation");
+
+    const graphInsight =
+      document.getElementById("graphInsight");
+
+    const resetGraphButton =
+      document.getElementById("resetGraph");
+
+
+    const X_MIN = -2 * Math.PI;
+    const X_MAX =  2 * Math.PI;
+
+    const Y_MIN = -12.5;
+    const Y_MAX =  12.5;
+
+
+    /* ================================================
+       CANVAS UTILITIES
+    ================================================ */
+
+    function getCanvasSize() {
+
+      const rect =
+        canvas.getBoundingClientRect();
+
+      const dpr =
+        Math.min(window.devicePixelRatio || 1, 2);
+
+      const width =
+        Math.max(1, rect.width);
+
+      const height =
+        Math.max(1, rect.height);
+
+      canvas.width =
+        Math.round(width * dpr);
+
+      canvas.height =
+        Math.round(height * dpr);
+
+      ctx.setTransform(
+        dpr, 0, 0, dpr, 0, 0
+      );
+
+      return {
+        width,
+        height
+      };
+
+    }
+
+
+    function xToPixel(x, width) {
+
+      return (
+        (x - X_MIN) /
+        (X_MAX - X_MIN)
+      ) * width;
+
+    }
+
+
+    function yToPixel(y, height) {
+
+      return height -
+        (
+          (y - Y_MIN) /
+          (Y_MAX - Y_MIN)
+        ) * height;
+
+    }
+
+
+    function drawGrid(width, height) {
+
+      ctx.clearRect(
+        0, 0, width, height
+      );
+
+      ctx.fillStyle = "#020617";
+
+      ctx.fillRect(
+        0, 0, width, height
+      );
+
+
+      const verticalSteps = 8;
+
+      const horizontalSteps = 10;
+
+
+      ctx.strokeStyle =
+        "rgba(148,163,184,0.10)";
+
+      ctx.lineWidth = 1;
+
+
+      for (
+        let i = 0;
+        i <= verticalSteps;
+        i++
+      ) {
+
+        const x =
+          width * i / verticalSteps;
+
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+
+      }
+
+
+      for (
+        let i = 0;
+        i <= horizontalSteps;
+        i++
+      ) {
+
+        const y =
+          height * i / horizontalSteps;
+
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+
+      }
+
+
+      /* Axes */
+
+      const zeroX =
+        xToPixel(0, width);
+
+      const zeroY =
+        yToPixel(0, height);
+
+
+      ctx.strokeStyle =
+        "rgba(203,213,225,0.55)";
+
+      ctx.lineWidth = 1.4;
+
+      ctx.beginPath();
+
+      ctx.moveTo(0, zeroY);
+      ctx.lineTo(width, zeroY);
+
+      ctx.moveTo(zeroX, 0);
+      ctx.lineTo(zeroX, height);
+
+      ctx.stroke();
+
+
+      /* X-axis labels */
+
+      ctx.fillStyle = "#94a3b8";
+
+      ctx.font =
+        "11px Segoe UI, Arial, sans-serif";
+
+      ctx.textAlign = "center";
+
+      const tickLabels = [
+        [-2 * Math.PI, "-2π"],
+        [-Math.PI, "-π"],
+        [0, "0"],
+        [Math.PI, "π"],
+        [2 * Math.PI, "2π"]
+      ];
+
+
+      tickLabels.forEach(([x, label]) => {
+
+        const pixelX =
+          xToPixel(x, width);
+
+        const clampedX =
+          Math.max(
+            18,
+            Math.min(width - 18, pixelX)
+          );
+
+        ctx.fillText(
+          label,
+          clampedX,
+          Math.min(height - 8, zeroY + 17)
+        );
+
+      });
+
+
+      ctx.textAlign = "left";
+
+      ctx.fillText(
+        "y",
+        zeroX + 8,
+        16
+      );
+
+    }
+
+
+    /* ================================================
+       DRAW FUNCTION CURVE
+    ================================================ */
+
+    function drawCurve(
+      fn,
+      color,
+      width,
+      height,
+      dashed = false
+    ) {
+
+      ctx.beginPath();
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.6;
+
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+
+      ctx.setLineDash(
+        dashed ? [7, 5] : []
+      );
+
+
+      const samples =
+        Math.max(300, Math.ceil(width * 1.5));
+
+
+      for (
+        let i = 0;
+        i <= samples;
+        i++
+      ) {
+
+        const x =
+          X_MIN +
+          (X_MAX - X_MIN) *
+          (i / samples);
+
+        const y = fn(x);
+
+        const px =
+          xToPixel(x, width);
+
+        const py =
+          yToPixel(y, height);
+
+
+        if (i === 0) {
+          ctx.moveTo(px, py);
+        } else {
+          ctx.lineTo(px, py);
+        }
+
+      }
+
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+
+    }
+
+
+    /* ================================================
+       GRAPH RENDERER
+    ================================================ */
+
+    function renderGraph() {
+
+      if (!ctx) {
+        return;
+      }
+
+      const A =
+        Number(amplitudeSlider.value);
+
+      const B =
+        Number(frequencySlider.value);
+
+      const showDerivative =
+        derivativeCheckbox.checked;
+
+
+      const size =
+        getCanvasSize();
+
+      const width =
+        size.width;
+
+      const height =
+        size.height;
+
+
+      amplitudeValue.textContent =
+        A.toFixed(1);
+
+      frequencyValue.textContent =
+        B.toFixed(1);
+
+
+      drawGrid(width, height);
+
+
+      /* Original function */
+
+      drawCurve(
+        x => A * Math.sin(B * x),
+        "#22d3ee",
+        width,
+        height
+      );
+
+
+      /* Derivative */
+
+      if (showDerivative) {
+
+        drawCurve(
+          x => A * B * Math.cos(B * x),
+          "#818cf8",
+          width,
+          height,
+          true
+        );
+
+      }
+
+
+      /* Equations */
+
+      const derivativeCoefficient =
+        A * B;
+
+      functionEquation.textContent =
+        "f(x) = " +
+        A.toFixed(1) +
+        " sin(" +
+        B.toFixed(1) +
+        "x)";
+
+
+      derivativeEquation.textContent =
+        "f′(x) = " +
+        derivativeCoefficient.toFixed(2) +
+        " cos(" +
+        B.toFixed(1) +
+        "x)";
+
+
+      derivativeEquation.style.display =
+        showDerivative ? "block" : "none";
+
+
+      /* Educational explanation */
+
+      const period =
+        (2 * Math.PI) / B;
+
+      const maximumSlope =
+        A * B;
+
+
+      graphInsight.textContent =
+        "The function has amplitude " +
+        A.toFixed(1) +
+        " and period " +
+        period.toFixed(2) +
+        " units. Its maximum absolute " +
+        "rate of change is " +
+        maximumSlope.toFixed(2) +
+        ". Increasing the frequency multiplier " +
+        "compresses the wave horizontally " +
+        "and increases the derivative's amplitude " +
+        "when the original amplitude is held constant.";
+
+    }
+
+
+    /* ================================================
+       GRAPH EVENT LISTENERS
+    ================================================ */
+
+    amplitudeSlider.addEventListener(
+      "input",
+      renderGraph
+    );
+
+    frequencySlider.addEventListener(
+      "input",
+      renderGraph
+    );
+
+    derivativeCheckbox.addEventListener(
+      "change",
+      renderGraph
+    );
+
+
+    resetGraphButton.addEventListener(
+      "click",
+      () => {
+
+        amplitudeSlider.value = "1.5";
+        frequencySlider.value = "1.0";
+
+        derivativeCheckbox.checked = true;
+
+        renderGraph();
+
+      }
+    );
+
+
+    /* ================================================
+       RESPONSIVE CANVAS
+    ================================================ */
+
+    if ("ResizeObserver" in window) {
+
+      const graphResizeObserver =
+        new ResizeObserver(() => {
+          renderGraph();
+        });
+
+      graphResizeObserver.observe(canvas);
+
+    } else {
+
+      window.addEventListener(
+        "resize",
+        renderGraph
+      );
+
+    }
+
+
+    /* Initial render */
+
+    renderGraph();
+
+  </script>
+
+</body>
+</html>
